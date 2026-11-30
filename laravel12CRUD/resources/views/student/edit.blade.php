@@ -14,8 +14,8 @@
             <input type="text" name="name" value="{{$data['name']}}" placeholder="Enter Your Name"><br><br>
             <input type="text" name="email" value="{{$data['email']}}" placeholder="Enter Your Email"><br><br>
             Gender <br>
-            <input type="radio" name="gender" value="male">Male
-            <input type="radio" name="gender" value="female">Female
+            <input type="radio" name="gender" value="male" {{$data['gender']=="male"?"checked": ""}}>Male
+            <input type="radio" name="gender" value="female" {{$data['gender']=="female"?"checked": ""}}>Female
             <br><br>
             <textarea name="address" placeholder="Enter Your Address"></textarea><br><br>
             <input class="button" type="submit" name="submit" value="update">

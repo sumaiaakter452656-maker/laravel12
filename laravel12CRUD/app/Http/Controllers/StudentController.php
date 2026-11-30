@@ -71,9 +71,15 @@ class StudentController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Student $student)
-    {
-        //
+    public function update(Request $request, Student $student, $id)
+    { 
+          $std = $student->find($id);
+        $data=['name'=> $request->name,
+                 'email'=> $request->email, 
+                 'gender'=> $request->gender, 
+        ];
+        $std->update($data);
+        return redirect('/student'); 
     }
 
     /**
