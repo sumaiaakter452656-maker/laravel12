@@ -10,7 +10,7 @@ class StudentController extends Controller
     /**
      * Display a listing of the resource.
      */
-     public function index()
+    public function index()
     {
     //     $data['title'] = "Student.index";
     //     return view('student/index', $data);
