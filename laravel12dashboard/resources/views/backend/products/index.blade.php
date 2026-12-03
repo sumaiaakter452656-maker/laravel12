@@ -34,12 +34,20 @@
             <div class="row">
               <div class="col-12">
                 <!--begin::Card-->
+                 
                 <div class="card mb-4">
                   <!--begin::Card Header-->
+                  
                   <div class="card-header">
-                    <div class="row g-2 align-items-center">
+                    @session('success')
+                    <div class="alert alert-success">
+                        
+                    <div class="row g-2 align-items-center" role="alert">
+                        {{ $value }}
+                    </div>
+                    @endsession
                       <div class="col-12 col-md-4">
-                        <h3 class="card-title">User Directory</h3>
+                        <h3 class="card-title"> List of Products </h3>
                       </div>
                       <div class="col-12 col-md-8">
                         <div class="d-flex flex-wrap justify-content-md-end gap-2">
@@ -109,22 +117,22 @@
                             </td>
                             <td class="text-end">
                               <div class="btn-group btn-group-sm">
-                                <button
-                                  type="button"
+                                <a
+                                  href="{{ route('products.edit', $pro) }}"
                                   class="btn btn-outline-secondary"
-                                  aria-label="Edit Alexander Pierce"
-                                >
-                                  <i class="bi bi-pencil" aria-hidden="true"> </i>
-                                </button>
+                                  aria-label="Edit {{ $pro->name }}">
+                                  <i class="bi bi-pencil" aria-hidden="true"></i>
+                                </a>
+                                <form action="{{ route('products.destroy', $pro) }}" method="post" >
+                                  @csrf
+                                  @method('DELETE')
                                 <button
-                                  type="button"
+                                  type="submit"
                                   class="btn btn-outline-danger"
-                                  data-bs-toggle="modal"
-                                  data-bs-target="#modal-delete-user"
-                                  aria-label="Delete Alexander Pierce"
-                                >
-                                  <i class="bi bi-trash" aria-hidden="true"> </i>
+                                  aria-label="Delete {{ $pro->name }}">
+                                  <i class="bi bi-trash" aria-hidden="true"></i>
                                 </button>
+                                </form>
                               </div>
                             </td>
                           </tr>

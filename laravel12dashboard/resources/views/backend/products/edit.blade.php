@@ -3,51 +3,58 @@
 @section('main')
 
 <main class="app-main">
-        <!--begin::App Content Header-->
-        <div class="app-content-header">
-          <!--begin::Container-->
-          <div class="container-fluid">
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-sm-6">
-                <h1 class="mb-0 fs-3">Sample Page</h1>
-              </div>
-              <div class="col-sm-6">
-                <nav aria-label="breadcrumb">
-                  <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="#">Home</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
-                  </ol>
-                </nav>
-              </div>
-            </div>
-            <!--end::Row-->
+  <div class="app-content">
+    <div class="container-fluid">
+      <div class="col-lg-10">
+        <div class="card card-success card-outline mb-4">
+          <div class="card-header">
+            <div class="card-title">Edit Product</div>
           </div>
-          <!--end::Container-->
-        </div>
-        <!--end::App Content Header-->
-        <!--begin::App Content-->
-        <div class="app-content">
-          <!--begin::Container-->
-          <div class="container-fluid">
-            <!--begin::Row-->
-           
-            <!--end::Row-->
-            <!--begin::Row-->
-            <div class="row">
-              <!-- Start col -->
-             
-              <!-- /.Start col -->
+          <div class="card-body">
+            <form action="{{ route('products.update', $product) }}" method="post">
+              @csrf
+              @method('DELETE')
 
-              <!-- Start col -->
-             
-              <!-- /.Start col -->
-            </div>
-            <!-- /.row (main row) -->
+              <div class="mb-3">
+                <label class="form-label" for="name">Product Name</label>
+                <input type="text" name="name" class="form-control" id="name" required value="{{ old('name', $product->name) }}">
+                @error('name')
+                  <div class="alert alert-danger">{{ $message }}</div>
+                @enderror
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" for="description">Product Details</label>
+                <textarea name="description" rows="10" class="form-control" id="description" required>{{ old('description', $product->description) }}</textarea>
+                @error('description')
+                  <div class="alert alert-danger">{{ $message }}</div>
+                @enderror
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" for="price">Price</label>
+                <input type="number" name="price" class="form-control" id="price" required value="{{ old('price', $product->price) }}">
+                @error('price')
+                  <div class="alert alert-danger">{{ $message }}</div>
+                @enderror
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" for="quantity">Quantity</label>
+                <input type="number" name="quantity" class="form-control" id="quantity" required value="{{ old('quantity', $product->quantity) }}">
+                @error('quantity')
+                  <div class="alert alert-danger">{{ $message }}</div>
+                @enderror
+              </div>
+
+              <button class="btn btn-success" type="submit">Update</button>
+              <a href="{{ route('products.index') }}" class="btn btn-secondary">Cancel</a>
+            </form>
           </div>
-          <!--end::Container-->
         </div>
-        <!--end::App Content-->
-      </main>
+      </div>
+    </div>
+  </div>
+</main>
 
 @endsection

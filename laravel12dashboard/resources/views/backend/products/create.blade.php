@@ -40,24 +40,45 @@
                       For browser-native validation feedback, omit
                       <code>novalidate</code> and the <code>.needs-validation</code> class.
                     </p>
-                    <form action="{{ route('products.store') }}" method="post" >
+                    <form action="{{ route('products.store') }}" method="post" enctype="multipart/form-data">
                       @csrf
                       <div class="mb-3">
                         <label class="form-label" for="defaultEmail">Product Name</label>
-                        <input type="text" name="name" class="form-control" id="defaultEmail" required />
+                        <input type="text" name="name" class="form-control" id="defaultEmail" required value="{{ old('name') }}" />
+                        @error('name')
+                            <div class="alert alert-danger">{{ $message }}</div>
+                        @enderror
                       </div>
                       <div class="mb-3">
                         <label class="form-label" for="defaultUrl">Product Details</label>
-                        <textarea name="description" row="10" class="form-control" id="defaultUrl" required ></textarea>
+                        <textarea name="description" row="10" class="form-control" id="defaultUrl" required >{{ old('description') }}</textarea>
+                        @error('description')
+                            <div class="alert alert-danger">{{ $message }}</div>
+                        @enderror
                       </div>
                       <div class="mb-3">
                         <label class="form-label" for="defaultUrl">Price</label>
-                        <input type="number" name="price" class="form-control" id="defaultUrl" required />
+                        <input type="number" name="price" class="form-control" id="defaultUrl" required value="{{ old('price') }}" />
+                        @error('price')
+                            <div class="alert alert-danger">{{ $message }}</div>
+                        @enderror
                       </div>
                       <div class="mb-3">
                         <label class="form-label" for="defaultUrl">Quantity</label>
-                        <input type="number" name="quantity" class="form-control" id="defaultUrl" required />
+                        <input type="number" name="quantity" class="form-control" id="defaultUrl" required value="{{ old('quantity') }}" />
+                        @error('quantity')
+                            <div class="alert alert-danger">{{ $message }}</div>
+                        @enderror
                       </div>
+
+                      <div class="mb-3">
+                        <label class="form-label" for="defaultUrl">Featured Photo</label>
+                        <input type="file" name="featured_photo" class="form-control" id="defaultUrl" required value="{{ old('featured_photo') }}" />
+                        @error('featured_photo')
+                            <div class="alert alert-danger">{{ $message }}</div>
+                        @enderror
+                      </div>
+                      
                       <button class="btn btn-success" type="submit">
                         Submit 
                       </button>

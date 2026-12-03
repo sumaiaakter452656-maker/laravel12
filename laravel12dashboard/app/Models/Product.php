@@ -11,6 +11,7 @@ class Product extends Model
         'description',
         'price',
         'quantity',
+        'featured_photo'
     ];
    // protected $table = 'myproducts';--table name change hole
 
