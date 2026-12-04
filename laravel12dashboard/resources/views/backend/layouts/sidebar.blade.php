@@ -54,43 +54,27 @@
                 
               </li>
           
-              <li class="nav-item">
-                <a href="" class="nav-link">
+              <li class="nav-item {{ request()->routeIs('products.*') ? 'menu-open' : '' }}">
+                <a href="#" class="nav-link {{ request()->routeIs('products.*') ? 'active' : '' }}">
                   <i class="nav-icon bi bi-box-seam-fill"></i>
                   <p>
-                    Widgets
+                    Products
                     <i class="nav-arrow bi bi-chevron-right"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
                   <li class="nav-item">
-                    <a href="{{ route('products.index') }}" class="nav-link">
+                    <a href="{{ route('products.index') }}" class="nav-link {{ request()->routeIs('products.index') ? 'active' : '' }}">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Manage Products</p>
                     </a>
                   </li>
                   <li class="nav-item">
-                    <a href="{{ route('products.create') }}" class="nav-link">
+                    <a href="{{ route('products.create') }}" class="nav-link {{ request()->routeIs('products.create') ? 'active' : '' }}">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Add Product</p>
                     </a>
                   </li>
-                  <!-- <li class="nav-item">
-                    <a href="./widgets/cards.html" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
-                      <p>Cards</p>
-                    </a>
-                  </li> -->
-                  <!-- <li class="nav-item">
-                    <a href="./widgets/social.html" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
-                      <p>Social &amp; Post</p>
-                    </a>
-                  </li> -->
-                <!-- @error('products.index')
-                <div class="alert alert-danger">{{ $message }}</div>
-                @enderror -->
-
                 </ul>
               </li>
             
