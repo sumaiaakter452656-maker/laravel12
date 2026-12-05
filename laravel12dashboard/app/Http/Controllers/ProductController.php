@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\category;
 use App\Models\Product;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 
@@ -22,7 +24,8 @@ class ProductController extends Controller
      */
     public function create()
     {
-        return view('backend.products.create');
+        $cats = category::all();
+        return view('backend.products.create', compact('cats'));
     }
 
     /**
@@ -33,20 +36,27 @@ class ProductController extends Controller
      
         $product = new Product();
         $validated = $request->validate([
-            'name' => 'required|max:55|min:3',
+            'name' => 'required|max:50|min:3',
             'description' => 'required|max:255|min:5',
             'price' => 'required|gt:0',
             'quantity' => 'required',
-            'featured_photo' => 'required|image|mimes:jpeg,png,jpg|max:2048',
+            'featured_photo' => 'image|mimes:jpeg,png,jpg|max:2048',
+            'category' => 'required'
         ]);
+        if ($request->file('featured_photo') == "") {
+            $imageName = 'nophoto.jpg';
+        }else{
+            $imageName = 'PR'.time().'.'.$request->featured_photo->extension();
                // upload featured photo
         $imageName = 'PR'.time().'.'.$request->featured_photo->extension();
-        $request->file('featured_photo')->move(public_path('backend/product_featured_photo'), $imageName);
-
+        $request->file('featured_photo')->move(public_path('backend/product_featured_photo'), $imageName);        
+        }
+        //database insert
         $product->name = $request->name;
         $product->description = $request->description;
         $product->price = $request->price;
         $product->quantity = $request->quantity;
+        $product->category_id = $request->category;
         $product->featured_photo = 'backend/product_featured_photo/'.$imageName;
            
            $product->save();
@@ -60,7 +70,7 @@ class ProductController extends Controller
      */
     public function show(Product $product)
     {
-        //
+        return view('backend.products.show', compact('product'));
     }
 
     /**
@@ -77,10 +87,11 @@ class ProductController extends Controller
     public function update(Request $request, Product $product)
     {
         $validated = $request->validate([
-            'name' => 'required|max:55|min:3',
+            'name' => 'required|max:50|min:3',
             'description' => 'required|max:255|min:5',
             'price' => 'required|gt:0',
             'quantity' => 'required',
+            'category' => 'required'
         ]);
 
         $product->update($validated);

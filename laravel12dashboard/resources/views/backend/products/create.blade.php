@@ -56,6 +56,20 @@
                             <div class="alert alert-danger">{{ $message }}</div>
                         @enderror
                       </div>
+
+                      <div class="mb-3">
+                        <label class="form-label" for="defaultEmail">Product Name</label>
+                        <select name="category" id="" class="form-control">
+                          <option value="" selected disabled>Select Category</option>
+                          @foreach($cats as $cat)
+                            <option value="{{ $cat['id'] }}">{{ $cat['cat_name'] }}</option>
+                          @endforeach
+                        </select>
+                        @error('category')
+                            <div class="alert alert-danger">{{ $message }}</div>
+                        @enderror
+                      </div>
+
                       <div class="mb-3">
                         <label class="form-label" for="defaultUrl">Price</label>
                         <input type="number" name="price" class="form-control" id="defaultUrl" required value="{{ old('price') }}" />
@@ -73,7 +87,7 @@
 
                       <div class="mb-3">
                         <label class="form-label" for="defaultUrl">Featured Photo</label>
-                        <input type="file" name="featured_photo" class="form-control" id="defaultUrl" required value="{{ old('featured_photo') }}" />
+                        <input type="file" name="featured_photo" class="form-control" id="defaultUrl"  value="{{ old('featured_photo') }}" />
                         @error('featured_photo')
                             <div class="alert alert-danger">{{ $message }}</div>
                         @enderror

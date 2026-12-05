@@ -13,7 +13,7 @@
           <div class="card-body">
             <form action="{{ route('products.update', $product) }}" method="post">
               @csrf
-              @method('DELETE')
+              @method('delete')
 
               <div class="mb-3">
                 <label class="form-label" for="name">Product Name</label>

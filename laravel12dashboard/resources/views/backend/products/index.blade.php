@@ -92,6 +92,7 @@
                         <thead>
                           <tr>
                             <th>ID</th>
+                            <th>Photo</th>
                             <th>Products</th>
                             
                             <th>Price</th>
@@ -104,6 +105,11 @@
                           <tr>
                             <td>
                                 {{$pro['id']}}
+                            </td>
+                            <td>
+                                <a href="{{ route('products.show', $pro['id']) }}">
+                                    <img class="img img-thumbnail rounded-xl" src="{{$pro['featured_photo']}}" width="50" height="50" alt=""> 
+                                </a>
                             </td>
                             <td>
                                 {{$pro['name']}}

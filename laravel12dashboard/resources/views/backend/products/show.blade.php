@@ -36,7 +36,14 @@
             <!--begin::Row-->
             <div class="row">
               <!-- Start col -->
-             
+             <div class="col-lg-6">
+              <img  src="{{asset($product['featured_photo'])}}" width="400" height="400">
+              
+            </div>
+             <div class="col-lg-6">
+              <h1>{{$product['name']}}</h1>
+              <p>{{$product['description']}}</p>
+             </div>
               <!-- /.Start col -->
 
               <!-- Start col -->
