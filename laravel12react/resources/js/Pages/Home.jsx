@@ -1,9 +1,12 @@
 import React from 'react'
-
+import Navber from '@/Components/Navbar';
 function Home() {
   return (
-    <div>Home</div>
-  )
+    <>
+    <Navber />
+    home
+    </>
+  );
 }
 
 export default Home
