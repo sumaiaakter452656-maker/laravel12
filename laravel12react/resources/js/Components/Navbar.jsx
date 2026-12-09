@@ -6,6 +6,7 @@ function Navber() {
         <Link href="/">Home</Link> |
         <Link href="/contact">Contact</Link>|
         <Link href="/about">About</Link>
+        <Link href="/Home_1">Home_1</Link>
         <hr />
 
     </>
