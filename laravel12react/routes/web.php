@@ -22,9 +22,9 @@ Route::get('/', [FrontendController::class, 'home']);
 Route::get('/contact', function () {
     return Inertia::render('Contact');
 });
-Route::get('/home_1', function () {
-    return Inertia::render('Home_1');
-});
+// Route::get('/home_1', function () {
+//     return Inertia::render('Home_1');
+// });
 Route::get('/about', function () {
     return Inertia::render('About', 
     //    [ 'canLogin' => Route::has('login'),
