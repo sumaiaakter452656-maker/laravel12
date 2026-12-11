@@ -24,10 +24,6 @@
             <input class="button" type="submit" name="submit" value="Submit">
             @if(session('success'))
         </form>
-        <!-- <script>
-            toastr.success("{{session('success')}}")
-        </script> -->
-
         @endif
     </div>
     @include("notifications")

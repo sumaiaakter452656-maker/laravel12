@@ -1,0 +1,27 @@
+composer create-project laravel/laravel:^12.12.2 laravel12toastrpr1
+cd laravel12toastrpr1
+
+--(.env)--
+
+
+
+#next#
+php artisan migrate
+php artisan make:view demo
+php artisan make:view notifications
+php artisan make:controller NotificationController
+php artisan make:model student -mcr
+php artisan serve
+
+#next#
+npm install
+npm run dev
+
+#next#
+
+
+#Error#
+cd laravel12toastrpr1
+composer config policy.advisories.block false
+composer update
+php artisan key:generate

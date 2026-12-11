@@ -1,8 +1,7 @@
 <?php
-
 namespace App\Http\Controllers;
 
-use App\Models\Student;
+use App\Models\student;
 use Illuminate\Http\Request;
 
 class StudentController extends Controller
