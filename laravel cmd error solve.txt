@@ -6,6 +6,12 @@ cd laravel12toastrpr1
 
 
 #next#
+composer require laravel/breeze --dev
+php artisan breeze:install
+react-None-1
+php artisan migrate
+npm install
+npm run dev
 php artisan migrate
 php artisan make:view demo
 php artisan make:view notifications
