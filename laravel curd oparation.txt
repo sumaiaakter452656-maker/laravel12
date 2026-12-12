@@ -1,0 +1,9 @@
+1.composer create-project laravel/laravel:^12.12.2 laravel12pr3
+2.(.env)->database
+3.php artisan migrate
+4.php artisan make:model student -mcr
+(migration,model)
+5.php artisan migrate
+(web.php->Route::resource('/students',StudentController::class);)
+6.php artisan route:list
+(create->from)=>SC_create {return view('student.create');}
