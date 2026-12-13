@@ -18,6 +18,7 @@ return new class extends Migration
             $table->decimal('price', 8, 2);
             $table->integer('quantity');
             $table->string('featured_photo', 155);
+            $table->integer('category_id');
             $table->timestamps();
         });
     }

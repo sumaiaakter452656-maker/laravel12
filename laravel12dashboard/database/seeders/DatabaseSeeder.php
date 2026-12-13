@@ -2,7 +2,9 @@
 
 namespace Database\Seeders;
 use App\Models\category;
+use App\Models\Product;
 use App\Models\User;
+
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -29,6 +31,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         category::factory(20)->create();
+        Product::factory(200)->create();
 
     }
 }
