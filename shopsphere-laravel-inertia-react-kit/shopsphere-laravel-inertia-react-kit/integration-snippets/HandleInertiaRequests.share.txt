@@ -1,0 +1,13 @@
+In app/Http/Middleware/HandleInertiaRequests.php → share(), expose the user with a role so the
+dashboards and guards know who is signed in (used when SHOPSPHERE_MODE=server):
+
+'auth' => [
+    'user' => $request->user() ? [
+        'id' => $request->user()->id,
+        'name' => $request->user()->name,
+        'email' => $request->user()->email,
+        'role' => $request->user()->role ?? 'customer',   // 'customer' | 'vendor' | 'admin'
+        'vendorId' => $request->user()->vendor_id,          // for vendor accounts
+    ] : null,
+],
+'flash' => ['status' => fn () => $request->session()->get('status')],

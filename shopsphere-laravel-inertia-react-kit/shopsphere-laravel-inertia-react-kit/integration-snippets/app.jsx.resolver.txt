@@ -1,0 +1,12 @@
+Your resources/js/app.jsx must resolve nested pages (same requirement as the Rivora kit):
+
+resolve: name => {
+  const pages = import.meta.glob('./Pages/**/*.jsx', { eager: true });
+  return pages[`./Pages/${name}.jsx`];
+},
+
+ShopSphere pages declare persistent layouts (Page.layout = ...). Inertia applies them automatically;
+if your app sets a default layout in resolve(), skip it when page.default.layout already exists.
+
+The '@/...' import alias (→ resources/js) is provided by laravel-vite-plugin by default.
+If your project removed it, add to vite.config.js:  resolve: { alias: { '@': '/resources/js' } }

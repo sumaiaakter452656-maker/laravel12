@@ -1,0 +1,9 @@
+Add inside <head> of your Inertia root view (resources/views/app.blade.php), keeping your existing
+@vite, @inertiaHead and other directives. Load it BEFORE @vite so the config exists when React boots.
+
+<link rel="stylesheet" href="{{ asset('shopsphere/css/shopsphere.css') }}">
+<script>window.ShopSphereConfig = @json(config('shopsphere'));</script>
+
+(Alternatively import the stylesheet from resources/js/app.jsx:
+  import '../../public/shopsphere/css/shopsphere.css';
+ — then remove the <link> above.)
