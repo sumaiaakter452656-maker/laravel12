@@ -3,16 +3,23 @@
 namespace App\Http\Controllers;
 
 use App\Models\category;
+use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
 
 class CategoryController extends Controller
+
 {
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        //
+     //$pr = Product::where('price','<' ,1000)->where ('quantity','<',50)->get();
+     //dd($pr);
+
+     DB::table('products')->where('category_id',20)->get();
     }
 
     /**
@@ -28,7 +35,7 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        
     }
 
     /**

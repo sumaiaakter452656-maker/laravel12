@@ -48,7 +48,7 @@ class ProductController extends Controller
         }else{
             $imageName = 'PR'.time().'.'.$request->featured_photo->extension();
                // upload featured photo
-        $imageName = 'PR'.time().'.'.$request->featured_photo->extension();
+        // $imageName = 'PR'.time().'.'.$request->featured_photo->extension();
         $request->file('featured_photo')->move(public_path('backend/product_featured_photo'), $imageName);        
         }
         //database insert
