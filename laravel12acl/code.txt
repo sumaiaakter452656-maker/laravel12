@@ -1,3 +1,6 @@
+role auth-itstuffsoution
+
+
 composer create-project laravel/laravel:^12.12.2 laravel12acl
 
 composer require spatie/laravel-permission
@@ -43,5 +46,20 @@ php artisan make:view users/create-code code
 manually banai sob code copy paste korte hobe
 
 php artisan make:seeder PermissionTableSeeder
+
+php artisan make:seeder CreateAdminUserSeeder
+
+seeds add korbo kisu
+
+studentcontroller e function __construct() productcontroller thake anbo
+
+php artisan migrate:refresh
+
+php artisan db:seed --class=PermissionTableSeeder
+
+php artisan db:seed --class=CreateAdminUserSeeder
+
+
+
 
 

@@ -7,3 +7,5 @@
 (web.php->Route::resource('/students',StudentController::class);)
 6.php artisan route:list
 (create->from)=>SC_create {return view('student.create');}
+Multi-vendor E-commerce
+ larave12multi-vendor
