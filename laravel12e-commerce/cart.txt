@@ -1,0 +1,8 @@
+https://www.itsolutionstuff.com/post/laravel-shopping-add-to-cart-with-ajax-exampleexample.html
+composer create-project laravel/laravel:^12.12.2 laravel12e-commerce
+php artisan make:model Producet -mc
+php artisan make:seed ProductSeeder
+php artisan migrate
+php artisan db:seed
+php artisan db:seed --class=ProductSeeder
+php artisan db:seed
