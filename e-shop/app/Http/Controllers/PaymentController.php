@@ -3,8 +3,6 @@ namespace App\Http\Controllers;
 use App\Models\Payment;
 use App\Support\SslCommerz;
 use Illuminate\Http\Request;
-use Inertia\Controller;
-
 // SSLCommerz calls these two routes, so there is no login and no CSRF token.
 // Never trust what is posted here: confirm() checks it with SSLCommerz.
 class PaymentController extends Controller

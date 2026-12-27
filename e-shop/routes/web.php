@@ -39,25 +39,28 @@ Route::post('/register', [AuthController::class, 'register']);
 });
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 // ---------- Blade: admin panel ----------
-// Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin|staff'])
-// ->group(function () {
-// Route::get('/', [Admin\DashboardController::class, 'index'])->name('dashboard');
-// Route::resource('products', Admin\ProductController::class)->except('show');
-// Route::resource('orders', Admin\OrderController::class)->only('index', 'show', 'update');
-// // Admin only: staff get a 403 here
-// Route::middleware('role:admin')->group(function () {
-// Route::resource('categories', Admin\CategoryController::class)->only('index',
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin|staff'])
+->group(function () {
+Route::get('/', [Admin\DashboardController::class, 'index'])->name('dashboard');
 
-// 'store', 'destroy');
 
-// Route::resource('coupons', Admin\CouponController::class)->only('index', 'store',
 
-// 'update', 'destroy');
+Route::resource('products', Admin\ProductController::class)->except('show');
+Route::resource('orders', Admin\OrderController::class)->only('index', 'show', 'update');
+// Admin only: staff get a 403 here
+Route::middleware('role:admin')->group(function () {
+Route::resource('categories', Admin\CategoryController::class)->only('index',
 
-// Route::resource('shipping', Admin\ShippingController::class)->only('index', 'store',
+'store', 'destroy');
 
-// 'update');
+Route::resource('coupons', Admin\CouponController::class)->only('index', 'store',
 
-// Route::resource('users', Admin\UserController::class)->only('index', 'update');
-//});
-//});
+'update', 'destroy');
+
+Route::resource('shipping', Admin\ShippingController::class)->only('index', 'store',
+
+'update');
+
+Route::resource('users', Admin\UserController::class)->only('index', 'update');
+});
+});

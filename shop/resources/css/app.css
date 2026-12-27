@@ -1,0 +1,5 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.min.css';
+/* Your own styles go below */
+.product-img { height: 180px; object-fit: cover; }
+.admin-sidebar { width: 230px; min-height: 100vh; }

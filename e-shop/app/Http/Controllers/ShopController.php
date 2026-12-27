@@ -3,7 +3,6 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
-use Inertia\Controller;
 use Inertia\Inertia;
 class ShopController extends Controller
 {

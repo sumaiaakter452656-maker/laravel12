@@ -23,6 +23,9 @@ return (
 <p>{product.description}</p>
 <p className="text-secondary">{product.stock} in stock</p>
 {product.stock > 0 && (
+
+
+
 <form className="d-flex gap-2" onSubmit={submit}>
 <input className="form-control w-auto" type="number" min="1" max={product.stock}
 aria-label="Quantity" value={data.quantity}

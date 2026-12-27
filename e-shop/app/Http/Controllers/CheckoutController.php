@@ -3,6 +3,8 @@ namespace App\Http\Controllers;
 use App\Models\Coupon;
 use App\Models\Order;
 use App\Models\Product;
+
+
 use App\Models\ShippingMethod;
 use App\Support\Cart;
 use App\Support\SslCommerz;
@@ -10,7 +12,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
-use Inertia\Controller;
 use Inertia\Inertia;
 class CheckoutController extends Controller
 {
@@ -55,6 +56,9 @@ return $this->sendToGateway($order);
 }
 private function sendToGateway(Order $order)
 {
+
+
+
 $url = SslCommerz::start($order);
 return $url
 ? Inertia::location($url) // leaves our site, so not a normal redirect
@@ -108,6 +112,9 @@ $order->items()->create([
 'product_name' => $product->name,
 'price' => $product->price,
 'quantity' => $cart[$product->id],
+
+
+
 ]);
 $product->decrement('stock', $cart[$product->id]);
 }

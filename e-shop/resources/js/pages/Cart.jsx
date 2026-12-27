@@ -37,6 +37,8 @@ disabled={quantity <= 1} onClick={() => change(product.id, quantity - 1)}>-
 <button className="btn btn-sm btn-outline-secondary" aria-label="Increase"
 onClick={() => change(product.id, quantity + 1)}>+</button>
 
+
+
 </td>
 <td>৳{subtotal.toFixed(2)}</td>
 <td className="text-end">

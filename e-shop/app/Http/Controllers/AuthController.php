@@ -1,15 +1,11 @@
 <?php
-
 namespace App\Http\Controllers;
-
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Inertia\Controller;
-
 class AuthController extends Controller
 {
-   public function register(Request $request)
+public function register(Request $request)
 {
 $data = $request->validate([
 'name' => 'required|string|max:255',
@@ -43,6 +39,8 @@ public function logout(Request $request)
 {
 Auth::logout();
 $request->session()->invalidate();
+
+
 
 $request->session()->regenerateToken();
 return redirect('/');

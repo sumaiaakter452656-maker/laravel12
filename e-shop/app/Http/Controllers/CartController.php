@@ -3,10 +3,12 @@ namespace App\Http\Controllers;
 use App\Models\Product;
 use App\Support\Cart;
 use Illuminate\Http\Request;
-use Inertia\Controller;
 use Inertia\Inertia;
 class CartController extends Controller
 {
+
+
+
 public function index()
 {
 return Inertia::render('Cart', ['cart' => Cart::summary()]);

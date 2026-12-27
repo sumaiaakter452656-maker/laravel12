@@ -11,6 +11,9 @@ class DatabaseSeeder extends Seeder
 public function run(): void
 {
 // One login for each role. The password of each is "password".
+
+
+
 foreach (['admin', 'staff', 'customer'] as $role) {
 Role::firstOrCreate(['name' => $role]);
 User::factory()->create([

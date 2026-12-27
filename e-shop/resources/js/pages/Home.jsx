@@ -1,6 +1,8 @@
 import { Link, router } from '@inertiajs/react';
 import { useState } from 'react';
 import ShopLayout from '../layouts/ShopLayout';
+
+
 export default function Home({ products, categories, filters }) {
 const [form, setForm] = useState({
 search: filters.search ?? '',
@@ -57,6 +59,9 @@ value={form.sort} onChange={change}>
 <div className="col-6 col-md-4 col-lg-3" key={product.id}>
 <div className="card h-100">
 {product.image_url
+
+
+
 ? <img className="card-img-top product-img" src={product.image_url} alt=
 
 {product.name} />

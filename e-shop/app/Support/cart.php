@@ -17,6 +17,9 @@ session(['cart' => $cart]);
 }
 public static function remove(int $productId): void
 {
+
+
+
 $cart = self::raw();
 unset($cart[$productId]);
 session(['cart' => $cart]);

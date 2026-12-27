@@ -5,6 +5,9 @@ use App\Models\Payment;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
+
+
+
 class SslCommerz
 {
 // Starts a payment. Returns the gateway page URL, or null if it failed.
@@ -61,6 +64,9 @@ $isReal = in_array($result['status'] ?? null, ['VALID', 'VALIDATED'], true)
 && abs((float) ($result['currency_amount'] ?? 0) - (float) $payment->amount) < 0.01;
 if (! $isReal) {
 return;
+
+
+
 }
 // SSLCommerz marks a suspicious payment with risk_level 1: check it by hand.
 $status = (int) ($result['risk_level'] ?? 0) === 1 ? 'review' : 'paid';
@@ -70,3 +76,5 @@ $payment->order->update(['payment_status' => $status]);
 });
 }
 }
+
+

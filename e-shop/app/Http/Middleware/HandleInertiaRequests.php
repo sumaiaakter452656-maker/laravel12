@@ -16,7 +16,10 @@ return [
 'name' => $user->name,
 'role' => $user->getRoleNames()->first(),
 ] : null],
-'cartCount' => Cart::count(),'message' => [
+'cartCount' => Cart::count(),
+
+
+'message' => [
 'success' => $request->session()->get('success'),
 'error' => $request->session()->get('error'),
 ],

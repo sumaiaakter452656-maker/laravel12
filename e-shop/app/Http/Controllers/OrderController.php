@@ -2,7 +2,6 @@
 namespace App\Http\Controllers;
 use App\Models\Order;
 use Illuminate\Http\Request;
-use Inertia\Controller;
 use Inertia\Inertia;
 class OrderController extends Controller
 {

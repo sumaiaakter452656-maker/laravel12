@@ -3,8 +3,6 @@ namespace App\Http\Controllers;
 use App\Models\Coupon;
 use App\Support\Cart;
 use Illuminate\Http\Request;
-use Inertia\Controller;
-
 class CouponController extends Controller
 {
 public function store(Request $request)
@@ -14,6 +12,8 @@ $coupon = Coupon::where('code', strtoupper(trim($data['code'])))->first();
 $problem = $coupon
 ? $coupon->problem(Cart::summary()['subtotal'])
 : 'This coupon does not exist.';
+
+
 if ($problem) {
 return back()->withErrors(['code' => $problem]);
 }
