@@ -15,16 +15,19 @@ npm run dev
 php artisan migrate
 php artisan make:view demo
 php artisan make:view notifications
-php artisan make:controller NotificationController
+php artisan make:controller AuthController;
+use App\Http\Controllers\
 php artisan make:model student -mcr
 php artisan serve
-
+ProductShow.jsx
+ShopLayout.jsx
+app/Http/Controllers/ShopController.php
 #next#
 npm install
 npm run dev
-
+app/Support/SslCommerz.php
 #next#
-
+app/Http/Controllers/Admin/UserController.php
 
 #Error#
 cd laravel12toastrpr1
