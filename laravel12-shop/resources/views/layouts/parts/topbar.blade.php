@@ -18,7 +18,13 @@
                         <li><a class="dropdown-item" href="#!">Settings</a></li>
                         <li><a class="dropdown-item" href="#!">Activity Log</a></li>
                         <li><hr class="dropdown-divider" /></li>
-                        <li><a class="dropdown-item" href="#!">Logout</a></li>
+                        <li>
+                             <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                {{auth()->user()->name}}
+                            <button class="btn btn-dark btn-sm" href="#">Logout</button>
+                            </form>
+                        </li>
                     </ul>
                 </li>
             </ul>
