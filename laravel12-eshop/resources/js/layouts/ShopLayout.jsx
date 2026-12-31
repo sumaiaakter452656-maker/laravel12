@@ -41,6 +41,7 @@ export default function ShopLayout({ title, children }) {
                     <div className="alert alert-danger">{message.error}</div>
                 )}
                 {children}
+                {/* footer */}
             </main>
         </>
     );
